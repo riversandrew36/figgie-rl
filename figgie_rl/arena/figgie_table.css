@@ -140,6 +140,27 @@
   font-family: "JetBrains Mono", monospace;
 }
 
+/* Face-down cards for hands you can't see. */
+.seat-backs {
+  display: flex;
+  margin-top: 0.3rem;
+  min-height: 30px;
+}
+
+.card-back {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 30px;
+  border-radius: 4px;
+  background: #5fe0a6 url("card-back.png") center / cover no-repeat;
+  border: 1px solid #062622;
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.card-back + .card-back {
+  margin-left: min(-12px, calc((100% - 22px) / var(--gaps) - 22px));
+}
+
 .seat-result {
   margin-top: 0.25rem;
   font-weight: 700;
