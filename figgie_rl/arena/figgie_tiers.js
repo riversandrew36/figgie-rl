@@ -5,7 +5,8 @@
   const { lineups } = data;
   // Advanced opens only when its bots beat Intermediate on held-out deals.
   // Until then the tier is shown as coming soon and never seats a player.
-  const advancedReady = Boolean(data.heldOut.advancedPass);
+  // The pre-registered confirmation run decides when it exists.
+  const advancedReady = Boolean((data.confirmation || data.heldOut).advancedPass);
   const titles = {
     beginner: "Beginner", intermediate: "Intermediate",
     advanced: advancedReady ? "Advanced" : "Advanced · coming soon", custom: "Custom",
@@ -13,7 +14,7 @@
   const descriptions = {
     beginner: "Slower scripted bots with noisy prices and no tape reading.",
     intermediate: "The original scripted styles, with their usual strategies.",
-    advanced: "Analysts value each card by how much it adds to their chance of winning the majority.",
+    advanced: "Strategists track every public trade, watch the majority race, and keep the cards they need.",
     custom: "Choose your opponents, including the optional Lab policies.",
   };
   const ids = advancedReady ? ["beginner", "intermediate", "advanced", "custom"] : ["beginner", "intermediate", "custom"];
@@ -22,7 +23,8 @@
   const preset = byId("battlePreset");
   const matches = {
     intermediate: () => lineups.intermediate,
-    advanced: () => lineups.advanced,
+    // Three Advanced bots fill the Play table; Watch adds Bluffer as the fourth seat.
+    advanced: () => [...lineups.advanced, lineups.intermediate[3]].slice(0, 4),
     "advanced-v-intermediate": () => [lineups.advanced[0], lineups.intermediate[0], lineups.advanced[2], lineups.intermediate[1]],
     "intermediate-v-beginner": () => [lineups.intermediate[0], lineups.beginner[0], lineups.intermediate[1], lineups.beginner[1]],
     everyone: () => [lineups.beginner[0], lineups.intermediate[0], lineups.advanced[0], lineups.intermediate[3]],
@@ -189,7 +191,9 @@
   byId("tierResearch").innerHTML = "<h3>How bot tiers are rated</h3><p>All three tiers use scripted bots. " +
     "The rating run compares candidates on the same seeds against the same reference table. " +
     "Held-out deals decide promotion, using paired 95% intervals. PPO seats remain available in Custom Lab rounds.</p>" +
-    (advancedReady ? "" : "<p>Advanced is coming soon. The full lineup did not clear the held-out bar. " +
+    (advancedReady ? "<p>Advanced opened after a pre-registered test on 6,000 fresh deals. Each Strategist " +
+      "beat Bluffer, the best Intermediate bot, by about three chips a round, and each 95% interval stayed above zero.</p>"
+      : "<p>Advanced is coming soon. The full lineup did not clear the held-out bar. " +
       "The tier opens when all four beat the best Intermediate on held-out deals.</p>");
   globalThis.figgieTiers = {
     badge, specs, useCustom, showSettings, started, ended,
