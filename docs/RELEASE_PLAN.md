@@ -1,4 +1,4 @@
-# Figgie Learning Lab: RL-first public release
+# Figgie-RL: RL-first public release
 
 The public product is an open reinforcement-learning lab for Figgie. The browser
 arena is its accessible entry point: four scripted baselines make trading and

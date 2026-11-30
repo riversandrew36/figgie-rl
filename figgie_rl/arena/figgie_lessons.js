@@ -265,7 +265,7 @@ function dailyShareText(result) {
     : `${called ? "goal called" : "goal missed"}${lockedTime ? " at " + lockedTime : ""}`;
   const squares = edges.slice(0, 40).map((edge) => edge > 0 ? "🟩" : edge < 0 ? "🟥" : "⬜").join("");
   return [
-    `Figgie Learning Lab · Daily ${date}${practice ? " · practice" : ""}`,
+    `Figgie-RL · Daily ${date}${practice ? " · practice" : ""}`,
     `${coachMoney(profit)} · ${prediction} · ${edges.length} ${edges.length === 1 ? "trade" : "trades"} · ${streak}-day streak`,
     squares ? squares + (edges.length > 40 ? "…" : "") : "",
     DAILY_URL + "?daily=" + date,

@@ -1,4 +1,4 @@
-# Figgie Learning Lab (`figgie-rl`)
+# Figgie-RL
 
 Play a one-minute card market, learn how to read the tape, and see what happened
 when PPO trained with and without hints about the hidden goal.
