@@ -81,7 +81,7 @@
       : `${money(player.cash)} · ${cards} cards · ${player.trades} trades`;
     const hand = !hidden
       ? `<div class="seat-hand">${SUITS.map((_, suit) => `<span>${suitMark(suit)}${player.inventory[suit]}</span>`).join("")}</div>`
-      : "";
+      : `<div class="seat-backs" aria-hidden="true" style="--gaps:${Math.max(1, cards - 1)}">${'<span class="card-back"></span>'.repeat(cards)}</div>`;
     return `
       <div class="seat-name">${player.isHuman ? "You" : player.name}${globalThis.figgieTiers?.badge?.(player) || ""}${winner ? ' <span class="seat-badge">Majority</span>' : ""}</div>
       <div class="seat-stats">${stats}</div>

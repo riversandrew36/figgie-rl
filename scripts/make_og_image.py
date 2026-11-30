@@ -14,8 +14,7 @@ def make_image() -> Image.Image:
         draw.text((x, y), content, fill=color, font=ImageFont.load_default(size=size))
 
     label(84, 98, "TRADE  /  READ THE MARKET", 28, "#ffd166")
-    label(84, 172, "Figgie", 94, "#f3fff7")
-    label(84, 281, "Learning Lab", 82, "#f3fff7")
+    label(84, 196, "Figgie-RL", 110, "#f3fff7")
     label(88, 418, "Trade cards and guess which suit pays.", 34, "#bee7d6")
     label(88, 472, "Play the daily deal or learn the basics.", 29, "#bee7d6")
 

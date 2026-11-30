@@ -18,7 +18,7 @@ test('learner can control, understand, export and repeat a round without an acco
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/figgie-rl/?seed=23&duration=30000');
-  await expect(page).toHaveTitle(/Figgie Learning Lab/);
+  await expect(page).toHaveTitle(/Figgie-RL/);
   await expect(page.locator('.table-credit').getByRole('link', { name: /Watch Jane Street’s gameplay video/ })).toBeVisible();
   await expect(page.locator('.table-credit').getByRole('link', { name: 'Play the official game' })).toBeVisible();
   await expect(page.locator('.attribution').getByRole('link', { name: 'Play the official game' })).toBeVisible();

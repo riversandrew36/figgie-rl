@@ -4,7 +4,7 @@ Publish only after confirming the live demo and developer quickstart work.
 
 ## Announcement
 
-I built Figgie Learning Lab, an independent educational project inspired by
+I built Figgie-RL, an independent educational project inspired by
 Jane Street's Figgie. Start with the daily deal. Everyone gets the same
 starting deal for a one-minute round, and you can share your result without
 revealing the goal. The guided round teaches bidding, offering, and settlement.
